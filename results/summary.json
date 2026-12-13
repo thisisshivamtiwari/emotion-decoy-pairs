@@ -1,0 +1,106 @@
+{
+ "pairs": 500,
+ "descriptions": 100,
+ "pass_rate_%": {
+  "specificity": {
+   "c_length": 85.0,
+   "c_readability": 83.0,
+   "c_sentiment": 60.0,
+   "c_similarity": 93.0,
+   "c_isolation": 10.0,
+   "pass_surface": 38.0,
+   "pass_all": 4.0
+  },
+  "cause": {
+   "c_length": 92.0,
+   "c_readability": 97.0,
+   "c_sentiment": 78.0,
+   "c_similarity": 81.0,
+   "c_isolation": 59.0,
+   "pass_surface": 59.0,
+   "pass_all": 37.0
+  },
+  "timing": {
+   "c_length": 99.0,
+   "c_readability": 100.0,
+   "c_sentiment": 97.0,
+   "c_similarity": 25.0,
+   "c_isolation": 95.0,
+   "pass_surface": 22.0,
+   "pass_all": 20.0
+  },
+  "bodily": {
+   "c_length": 100.0,
+   "c_readability": 100.0,
+   "c_sentiment": 78.0,
+   "c_similarity": 76.0,
+   "c_isolation": 97.0,
+   "pass_surface": 61.0,
+   "pass_all": 59.0
+  },
+  "context": {
+   "c_length": 97.0,
+   "c_readability": 100.0,
+   "c_sentiment": 89.0,
+   "c_similarity": 65.0,
+   "c_isolation": 88.0,
+   "pass_surface": 56.0,
+   "pass_all": 48.0
+  }
+ },
+ "overall_%": {
+  "c_length": 94.6,
+  "c_readability": 96.0,
+  "c_sentiment": 80.4,
+  "c_similarity": 68.0,
+  "c_isolation": 69.8,
+  "pass_surface": 47.2,
+  "pass_all": 33.6
+ },
+ "audit": {
+  "pairs": 58,
+  "valid": 44,
+  "by_prop": {
+   "bodily": {
+    "sum": 12,
+    "count": 12
+   },
+   "cause": {
+    "sum": 9,
+    "count": 12
+   },
+   "context": {
+    "sum": 11,
+    "count": 12
+   },
+   "specificity": {
+    "sum": 1,
+    "count": 10
+   },
+   "timing": {
+    "sum": 11,
+    "count": 12
+   }
+  },
+  "all_checks_vs_audit": {
+   "flagged_ok": 28,
+   "precision_%": 85.7,
+   "recall_%": 54.5,
+   "agreement_%": 58.6
+  },
+  "isolation_only_vs_audit": {
+   "flagged_ok": 50,
+   "precision_%": 88.0,
+   "recall_%": 100.0,
+   "agreement_%": 89.7
+  },
+  "checks_failed_by_valid_rejects": {
+   "c_length": 0,
+   "c_readability": 1,
+   "c_sentiment": 7,
+   "c_similarity": 14,
+   "c_isolation": 0
+  }
+ },
+ "cosine_above_0.98_%": 29.2
+}

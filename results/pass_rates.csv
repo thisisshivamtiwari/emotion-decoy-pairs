@@ -1,0 +1,6 @@
+prop,c_length,c_readability,c_sentiment,c_similarity,c_isolation,pass_surface,pass_all,n
+specificity,85.0,83.0,60.0,93.0,10.0,38.0,4.0,100
+cause,92.0,97.0,78.0,81.0,59.0,59.0,37.0,100
+timing,99.0,100.0,97.0,25.0,95.0,22.0,20.0,100
+bodily,100.0,100.0,78.0,76.0,97.0,61.0,59.0,100
+context,97.0,100.0,89.0,65.0,88.0,56.0,48.0,100

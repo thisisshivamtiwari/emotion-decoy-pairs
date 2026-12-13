@@ -1,0 +1,59 @@
+pair_id,prop,pass_all,audit_valid,note
+309,context,False,1,
+384,context,False,1,
+382,timing,False,1,
+206,cause,True,1,
+89,context,True,1,
+251,cause,True,0,"cause changed but the lawyer/signing detail of the old cause remains, so the text is incoherent"
+364,context,True,1,
+317,timing,False,1,
+353,bodily,True,1,
+258,bodily,False,1,
+374,context,True,1,
+398,bodily,False,1,
+266,cause,False,1,
+332,timing,False,1,
+250,specificity,False,0,"intensity drops (terrifying -> bothersome), not just specificity"
+178,bodily,True,1,
+343,bodily,True,1,
+161,cause,True,1,
+300,specificity,True,0,"changes event detail (told me it was mine -> felt right), not emotional wording"
+467,timing,True,1,
+417,timing,True,1,
+47,timing,False,1,
+480,specificity,False,0,intensity drops (so badly -> appeals to me a lot)
+306,cause,False,0,cause and timing both change (adds next Monday)
+156,cause,True,1,
+216,cause,False,1,
+359,context,False,1,
+168,bodily,True,1,
+323,bodily,True,1,
+285,specificity,False,0,intensity and certainty drop (convinced/amazing -> think/great)
+174,context,False,0,context and timing both change (afternoon -> all evening)
+326,cause,False,1,
+295,specificity,False,0,intensity drops (absolutely crazy -> don't like)
+120,specificity,False,0,intensity drops (genuinely entertaining -> okay)
+275,specificity,False,0,intensity drops (absolutely furious -> bad)
+391,cause,False,0,adds a detail; the cause itself is unchanged
+392,timing,False,0,timing and context both change (stage and audience -> email at home)
+358,bodily,True,1,
+243,bodily,False,1,
+88,bodily,False,1,
+212,timing,False,1,
+175,specificity,True,1,
+202,timing,True,1,
+394,context,False,1,
+106,cause,False,1,
+229,context,True,1,
+252,timing,True,1,
+76,cause,True,1,
+29,context,True,1,
+248,bodily,False,1,
+367,timing,True,1,
+379,context,False,1,
+85,specificity,True,0,intensity drops and a bodily detail is removed
+35,specificity,True,0,intensity and certainty drop (ace it -> probably do well)
+73,bodily,False,1,
+471,cause,True,1,
+164,context,True,1,
+247,timing,True,1,
