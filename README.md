@@ -85,6 +85,10 @@ What I learned:
 
 ## Limitations
 
+- **Correction, 17 December 2026.** The Claude calls on this page went through a Claude Code account that adds its own
+  standing instructions to every request, on top of the prompt shown here. They ask for caution and for checking
+  things. This page did not say so before. Both the generator and the isolation judge were Claude Haiku, so the
+  wording of the pairs and the pass rates may differ from what the model does by default. Nothing has been re-run.
 - The audit is a second LLM opinion (the coding assistant), not human ground truth, and it is
   only 58 pairs.
 - One generator (Claude Haiku) and one judge from the same model family. The judge may share
