@@ -98,6 +98,57 @@ What I learned:
 - The thresholds were fixed before the run and not tuned. That is deliberate, but it is also
   why the similarity band turned out to be badly placed.
 
+## Follow-up, 21 December 2026: a judge from another model family, and the new similarity rule on fresh pairs
+
+The results above stay as they were. This section adds new files only (`src/followup/`,
+`data/followup/`, `results/followup/`).
+
+### Plan (written before any new pair was generated or scored)
+
+Two gaps from the limitations above:
+
+1. Both the generator and the isolation judge were Claude. Does a judge from a different model
+   family make the same calls?
+2. I proposed a new decision rule after seeing the stage 1 results. Does it hold on pairs it has
+   never seen?
+
+**New pairs.** 60 situations from the EmpatheticDialogues **test** split (stage 1 used only the
+training split, so no situation repeats), about 2 per emotion label, fixed seed. Same generator
+prompt and model as stage 1 (Claude Haiku), so 300 new pairs.
+
+**Rule v1** is the stage 1 checker, unchanged. **Rule v2**, fixed now:
+- length within plus or minus 10% and Flesch difference of 10 or less (unchanged);
+- cosine similarity of at least 0.70, with **no upper bound**;
+- sentiment is reported but no longer decides anything;
+- the blind Claude Haiku isolation judge must list exactly the target property (unchanged prompt).
+
+**Second judge.** Qwen2.5-1.5B-Instruct (Alibaba, 4-bit, run locally with MLX). A 1.5B model
+cannot reliably return a list for 20 pairs at once, so it gets six yes/no questions per pair
+("do A and B differ in <property>?"). I read the probability of "Yes" against "No" at the first
+answer token, and count the property as changed if "Yes" is more likely. The pair passes
+isolation if the target property is the only "Yes". It judges all 500 stage 1 pairs and the 300
+new ones. The question format differs from the Haiku judge, so a difference between the two
+judges is partly format, not only model family. I will say that wherever I compare them.
+
+**Audit of the new pairs.** 50 pairs: 5 per property that pass rule v2 and 5 that fail it
+(fewer if a cell is short). As in stage 1, the audit is done by the AI coding assistant (Claude),
+not by a person. It labels each pair as a valid or invalid single-property decoy from the texts
+and the target property only, before seeing any check result.
+
+**What I expect, and what counts as failure:**
+
+| | prediction | fails if |
+|---|---|---|
+| P1 | the 0.98 upper bound again rejects many good minimal edits | fewer than 15% of new decoys are above 0.98 (stage 1: 29%) |
+| P2 | rule v2 keeps more of the valid pairs than v1 without letting in many bad ones | on the new audit, v2 recall is not at least 15 points above v1, or v2 precision is more than 10 points below v1 |
+| P3 | specificity stays the hardest property | specificity does not have the lowest v2 pass rate |
+| P4 | a small judge from another family is usable as a second opinion | Qwen isolation has under 70% precision or under 70% recall against the audits (58 old + 50 new) |
+
+I will also report how often the Qwen and Haiku isolation decisions agree (Cohen's kappa over all
+800 pairs; under 0.40 means they disagree a lot). Intervals are 95% Wilson intervals, and for the
+v1 against v2 recall gap a paired bootstrap over audited pairs. Results go below the plan,
+including any prediction that fails.
+
 ## Reproduce
 
 ```bash
