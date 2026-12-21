@@ -1,0 +1,112 @@
+{
+ "auc_target_vs_other": {
+  "specificity": {
+   "qwen_p_yes": 0.728,
+   "haiku_flag": 0.884
+  },
+  "cause": {
+   "qwen_p_yes": 0.591,
+   "haiku_flag": 0.955
+  },
+  "timing": {
+   "qwen_p_yes": 0.637,
+   "haiku_flag": 0.979
+  },
+  "bodily": {
+   "qwen_p_yes": 0.605,
+   "haiku_flag": 0.963
+  },
+  "context": {
+   "qwen_p_yes": 0.792,
+   "haiku_flag": 0.961
+  }
+ },
+ "median_p_yes_on_target_pairs": {
+  "specificity": 0.923,
+  "cause": 0.224,
+  "timing": 0.394,
+  "bodily": 0.788,
+  "context": 0.372
+ },
+ "median_p_yes_on_other_pairs": {
+  "specificity": 0.857,
+  "cause": 0.162,
+  "timing": 0.285,
+  "bodily": 0.679,
+  "context": 0.167
+ },
+ "median_p_yes_emotion": {
+  "specificity": 0.927,
+  "cause": 0.894,
+  "timing": 0.871,
+  "bodily": 0.921,
+  "context": 0.865
+ },
+ "auc_emotion_flag_specificity_vs_other": {
+  "qwen_p_yes": 0.655,
+  "haiku_flag": 0.918
+ },
+ "haiku_misses_on_fresh_audit": [
+  {
+   "pair_id": 151,
+   "prop": "cause",
+   "judge_changed": "bodily,cause"
+  },
+  {
+   "pair_id": 94,
+   "prop": "context",
+   "judge_changed": "cause,context"
+  },
+  {
+   "pair_id": 122,
+   "prop": "timing",
+   "judge_changed": "specificity,timing"
+  },
+  {
+   "pair_id": 161,
+   "prop": "cause",
+   "judge_changed": "cause,context"
+  },
+  {
+   "pair_id": 82,
+   "prop": "timing",
+   "judge_changed": "emotion,timing"
+  },
+  {
+   "pair_id": 48,
+   "prop": "bodily",
+   "judge_changed": ""
+  }
+ ],
+ "haiku_false_accepts_on_fresh_audit": [
+  {
+   "pair_id": 150,
+   "prop": "specificity",
+   "note": "'fuming'/'seething' became 'upset'/'mad': intensity dropped"
+  },
+  {
+   "pair_id": 227,
+   "prop": "timing",
+   "note": "dinner table became school cafeteria with classmates: setting changed too"
+  },
+  {
+   "pair_id": 92,
+   "prop": "timing",
+   "note": "hallway in person became a phone call, alone in the kitchen: context changed too"
+  },
+  {
+   "pair_id": 130,
+   "prop": "specificity",
+   "note": "'completely lost' became 'pretty off': weaker"
+  },
+  {
+   "pair_id": 40,
+   "prop": "specificity",
+   "note": "'spark of hope in my chest' became 'feel a bit better': bodily detail removed and weaker"
+  }
+ ],
+ "haiku_isolation_fresh_weighted": {
+  "precision_%": 97.7,
+  "recall_%": 94.9
+ }
+}

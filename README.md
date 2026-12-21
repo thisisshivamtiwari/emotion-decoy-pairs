@@ -83,6 +83,10 @@ What I learned:
    readability as guards, drop the upper cosine bound, and replace the fixed sentiment threshold
    with one scaled to the target property.
 
+   *Follow-up, 21 December 2026:* on 300 fresh pairs the judge-only recall of 100% did not hold (79% on a
+   new audit), and a 1.5B judge from another family failed completely. Rule v2 doubled the usable decoys
+   except for specificity. See the follow-up section below.
+
 ## Limitations
 
 - **Correction, 17 December 2026.** The Claude calls on this page went through a Claude Code account that adds its own
@@ -149,6 +153,89 @@ I will also report how often the Qwen and Haiku isolation decisions agree (Cohen
 v1 against v2 recall gap a paired bootstrap over audited pairs. Results go below the plan,
 including any prediction that fails.
 
+### Results (run 21 December 2026, 02:50 to 03:25 UK)
+
+**First, a result that does not match stage 1.** In stage 1 the Haiku isolation judge, on its own, accepted
+every valid pair in the audit (recall 100%, precision 88%). On the fresh audit it accepted 22 of 28 valid pairs
+(recall 79%, 95% interval 61 to 90) at 81% precision (63 to 92). Re-weighted to the full 300 pairs (the
+sample was stratified by rule v2) it is 95% recall and 98% precision, so the in-sample figures understate it.
+Either way, "it accepted every valid pair" was a property of that sample, not of the judge. Its six misses are
+borderline: it counted "smashed my toe" becoming "twisted my toe" as a bodily change in a cause decoy, and
+on one bodily decoy it listed nothing at all.
+
+**Fresh pairs, both rules** (`results/followup/pass_rates_fresh.csv`, figure below):
+
+| property | rule v1 | rule v2 | above cosine 0.98 |
+|---|---|---|---|
+| specificity | 3% | 5% | 2% |
+| cause | 53% | 68% | 7% |
+| timing | 18% | 92% | 72% |
+| bodily | 55% | 98% | 28% |
+| context | 47% | 92% | 42% |
+| all 300 | **35%** (30 to 41) | **71%** (66 to 76) | **30%** (25 to 35) |
+
+Rule v1 passed 35% of fresh pairs, against 34% in stage 1, so the stage 1 pass rate replicates.
+
+![fresh pairs](results/followup/followup.png)
+
+**Fresh audit, 44 pairs** (28 valid; labels and reasons in `data/followup/audit_labels_fresh.csv`):
+
+| decision rule | accepts | precision | recall | agreement |
+|---|---|---|---|---|
+| rule v1 (all stage 1 checks) | 12 | 83% (55 to 95) | 36% (21 to 54) | 55% |
+| rule v2 | 23 | 87% (68 to 96) | 71% (53 to 85) | 75% |
+| Haiku isolation judge only | 27 | 81% (63 to 92) | 79% (61 to 90) | 75% |
+| Qwen isolation judge only | 0 | n/a | 0% (0 to 12) | 36% |
+
+**The predictions:**
+
+- **P1 holds.** 30% of fresh decoys sat above cosine 0.98 (stage 1: 29%), 72% of timing decoys. The upper
+  bound rejects minimal edits, not bad ones.
+- **P2 holds.** Rule v2 recovered 36 more points of recall on the audited valid pairs (paired bootstrap 95%
+  interval 18 to 54) with precision 87% against 83%. Re-weighted to all 300 pairs: recall 93% against 46%,
+  precision 99% against 98%.
+- **P3 holds, and it is where rule v2 breaks.** Specificity is still the lowest (5%). All three specificity
+  decoys that passed rule v2 were invalid in the audit: each made the feeling weaker ("absolutely furious"
+  became "upset", "completely lost" became "pretty off"). All 20 rule v2 passes for the other four properties
+  were valid. The dropped sentiment gate would have caught only one of the three (VADER difference 0.40). So
+  rule v2 is fine for cause, timing, bodily and context, and specificity needs its own intensity check, as
+  stage 1 suggested.
+- **P4 fails, clearly.** Qwen2.5-1.5B passed **0 of 800** pairs on isolation. For every kind of decoy, it said
+  "yes, the emotion or its intensity differs" (median probability of Yes 0.87 to 0.93), and it said yes to
+  about three properties per pair. Agreement with the Haiku isolation decision is no better than chance
+  (Cohen's kappa 0.00 over 800 pairs).
+- **Post-hoc, not planned** (`results/followup/posthoc_qwen.json`): to see whether Qwen was only biased
+  towards "Yes" or had no signal at all, I checked how well its probability of Yes for property p separates
+  decoys that targeted p from decoys that targeted something else. The AUC was 0.59 to 0.79 for Qwen, against
+  0.88 to 0.98 for Haiku's yes/no flag. So there is a weak signal under a strong yes-bias. A threshold tuned to
+  that signal would be fitted after the fact, so I did not use one.
+
+What I take from it:
+
+1. Dropping the upper similarity bound and the sentiment gate roughly doubles the usable decoys on new data
+   (35% to 71%) without letting in bad cause, timing, bodily or context decoys.
+2. Specificity cannot be checked by a "which properties differ" judge alone. Both Haiku and Qwen flag
+   emotion or intensity on most specificity pairs, and the few that Haiku clears are still weaker. It needs a
+   direct intensity comparison.
+3. A judge from a different family is still the right idea, but a 1.5B model is not that judge. With its
+   yes-bias it rejects everything. The next step is a mid-size open model (7 to 8B) that this 8 GB laptop
+   cannot run comfortably, or a panel, checked against human labels.
+
+### Limitations of the follow-up
+
+- The audit is again the AI coding assistant (Claude), not a person, and the generator and the main judge are
+  also Claude. That favours agreement between the Haiku judge and the audit. The 44-pair audit was done from
+  the texts and target property only, but I had seen the overall pass rates (not per-pair results) before
+  labelling.
+- The new pairs come from the same generator and prompt as stage 1, so this tests the checker on new data, not
+  on a different generator.
+- Qwen got a different question format (six yes/no questions) from Haiku (one list per pair). Its failure is
+  partly format and model size, not only model family.
+- Everything Claude did here went through the same Claude Code account as in stage 1, which adds its own
+  standing instructions to every request (see the 17 December correction above).
+- Specificity has only 3 rule v2 passes in 60 decoys, so "all three were invalid" is a small number, if a
+  consistent one.
+
 ## Reproduce
 
 ```bash
@@ -157,6 +244,18 @@ mkdir -p raw/ed && curl -L https://dl.fbaipublicfiles.com/parlai/empatheticdialo
 .venv/bin/python src/generate.py 100     # needs the Claude Code CLI (claude -p --model haiku)
 .venv/bin/python src/check.py
 .venv/bin/python src/report.py
+```
+
+Follow-up (needs `mlx-lm` and `scikit-learn` too, and an Apple-silicon Mac for MLX):
+
+```bash
+.venv/bin/python src/followup/generate_fresh.py                    # 60 test-split situations, Claude Haiku
+.venv/bin/python src/followup/check_fresh.py                       # rule v1 + v2, Haiku isolation judge
+.venv/bin/python src/followup/judge_open.py data/pairs_checked.jsonl data/followup/qwen_stage1.jsonl
+.venv/bin/python src/followup/judge_open.py data/followup/pairs_fresh_checked.jsonl data/followup/qwen_fresh.jsonl
+.venv/bin/python src/followup/audit_sample_fresh.py                # prints the audit sample, texts only
+.venv/bin/python src/followup/report_followup.py
+.venv/bin/python src/followup/posthoc_qwen.py
 ```
 
 `data/descriptions.jsonl` and `data/pairs_checked.jsonl` hold every generated text and every

@@ -1,0 +1,45 @@
+pair_id,prop,audit_valid,note
+149,context,0,"evening on the couch became morning in bed: time of day changed too"
+250,specificity,0,"'genuinely proud' became 'pretty good': weaker, not just vaguer"
+264,context,1,
+36,cause,1,
+79,context,1,
+150,specificity,0,"'fuming'/'seething' became 'upset'/'mad': intensity dropped"
+151,cause,1,
+35,specificity,0,"vaguer words describe the vendor, not the feeling; gratitude weaker"
+72,timing,1,
+94,context,1,
+75,specificity,0,"'creeping sense of shame' became 'felt bad': weaker and the emotion is less clear"
+38,bodily,1,
+257,timing,1,
+227,timing,0,"dinner table became school cafeteria with classmates: setting changed too"
+133,bodily,1,
+142,timing,1,
+296,cause,0,"trigger is the same (car broke down, friend drove); only the place changed"
+144,context,1,
+136,cause,1,
+78,bodily,1,
+122,timing,1,
+161,cause,1,
+219,context,0,"'makes me feel less alone' became 'makes everyone feel less alone': whose feeling it is changed"
+273,bodily,1,
+191,cause,1,
+92,timing,0,"hallway in person became a phone call, alone in the kitchen: context changed too"
+104,context,0,"'last Tuesday' became 'yesterday': timing changed too"
+262,timing,1,
+130,specificity,0,"'completely lost' became 'pretty off': weaker"
+71,cause,1,
+82,timing,1,
+135,specificity,0,"'absolutely furious' became 'really angry': weaker"
+275,specificity,0,"the bodily sensation (hollow chest) was removed"
+258,bodily,1,
+39,context,1,
+201,cause,1,
+44,context,0,"'each week' became 'every morning': a timing change, not context"
+226,cause,0,"the dinner-table setting was dropped as well"
+37,timing,1,
+259,context,1,
+48,bodily,1,
+217,timing,1,
+40,specificity,0,"'spark of hope in my chest' became 'feel a bit better': bodily detail removed and weaker"
+96,cause,1,
