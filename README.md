@@ -87,6 +87,10 @@ What I learned:
    new audit), and a 1.5B judge from another family failed completely. Rule v2 doubled the usable decoys
    except for specificity. See the follow-up section below.
 
+   *Follow-up 2, 27 December 2026:* a prompt that asked for vaguer words at the same strength cut the "weaker"
+   decoys from 88% to 32%, but 28% came out stronger instead. An "A, B or same?" intensity judge turned out
+   unusable as a gate. See follow-up 2 below.
+
 ## Limitations
 
 - **Correction, 17 December 2026.** The Claude calls on this page went through a Claude Code account that adds its own
@@ -288,6 +292,88 @@ from follow-up 1, which should keep the same intensity.
 Intervals are 95% Wilson intervals, and a paired bootstrap over the 60 true texts is used for the Q1 gap. Results
 go below this plan, failures included.
 
+### Results (run 27 December 2026, 02:50 to 03:30 UK)
+
+**Four of the five predictions failed, and the fifth passed only on a sample too lopsided to count.**
+Rule v3 accepted no specificity decoys from either arm. The intensity check, as I designed it, can't be used as a gate.
+What did come out is a clearer picture of where the problem sits: the generator, the "same intensity" judge and the
+isolation judge each fail in their own way (`results/followup2/summary.json`).
+
+**Specificity decoys, same 60 true texts** (`results/followup2/spec_pass_rates.csv`):
+
+| | old prompt (arm O) | fixed-intensity prompt (arm N) |
+|---|---|---|
+| length within 10% | 87% | 100% |
+| isolation judge lists only "specificity" | 5% | 2% |
+| rule v2 | 3% | 2% |
+| Haiku: decoy **weaker** in both orders | **88%** (78 to 94) | **32%** (21 to 44) |
+| Haiku: decoy **stronger** in both orders | 3% | **28%** (19 to 41) |
+| Haiku: **same** in both orders | 0% | 5% |
+| rule v3 | 0% | 0% |
+| valid in the blind audit (20 per arm) | **0 of 20** (0 to 16) | **4 of 20** (8 to 42) |
+
+![follow-up 2](results/followup2/followup2.png)
+
+**The predictions:**
+
+- **Q1 fails.** Rule v3 passed 0 of 60 in both arms, a gap of 0 points against the 20 I asked for. The prompt did
+  change something, though. Haiku called 88% of the old-prompt decoys weaker than the original, and 32% of the new
+  ones. But 28% of the new ones now read *stronger*. Told to keep the feeling as strong, the generator overshot
+  ("rush of warmth" became "overwhelming warmth"), or swapped in synonyms without making anything vaguer
+  ("absolute certainty" became "total conviction"). The isolation judge noticed the second problem: for 45 of the
+  60 new decoys it didn't list specificity at all.
+- **Q2 fails.** Rule v3 accepted none of the 40 audited pairs, so there's no precision to report. The audit found 4
+  valid decoys, all in arm N ("a bundle of nerves, terrified" became "extremely anxious, very afraid"). Rule v2
+  accepted 2 of the 40, and 1 of them was valid. So the new prompt makes a few usable specificity decoys (4 of 20
+  against 0 of 20 in the audit), but none of the automatic checks here can pick them out.
+- **Q3 fails badly.** The intensity check failed **74%** (68 to 79) of the cause, timing, bodily and context
+  decoys that had passed rule v2, against the 15% I allowed: 90% of bodily, 82% of timing, 73% of cause and 49%
+  of context. With "same" as an option, Haiku still finds an intensity difference in almost every pair, even
+  when only the setting changed. Requiring "same" in both orders therefore rejects nearly everything.
+- **Q4 fails.** The two orders gave the same answer on 64% of the 360 pairs (58 to 68; Cohen's kappa 0.45),
+  against the 80% I asked for. A third of the judgements flip when the texts swap places.
+- **Q5 passes on paper only.** The Llama decoy-is-weaker probability separated "Haiku says weaker" from "Haiku
+  says same" with an AUC of 0.90, but Haiku said "same" in both orders for only 3 of the 120 specificity pairs. An
+  AUC on 72 against 3 pairs tells me very little, so I don't count this as a pass.
+
+**Post-hoc, not planned** (`results/followup2/posthoc.json`). To see whether Llama carries any real signal, I
+used all 360 pairs instead of only specificity. Its position-averaged probability separates Haiku's "weaker in both
+orders" (107 pairs) from "same in both" (67) with an AUC of 0.83, and from "stronger in both" (55) with 0.92.
+Its probability is highest for the old-prompt specificity decoys (mean 0.62) and sits near 0.50 for every other
+group. On its own it is badly order-biased: it picks the first text in 96% of the 720 prompts, so a single order
+is useless and only the averaged score carries the signal. Against the 40 audit labels its AUC is 0.69.
+So, unlike the 1.5B Qwen yes/no judge in follow-up 1, a 3B model from a different family asked for a forced choice
+between two texts does pick up intensity drops. It is the first cross-family signal in this project, but it comes
+from an analysis I chose after the planned test fell through.
+
+**A side result on the isolation judge.** I re-ran it on the 60 old-prompt specificity pairs with the unchanged
+prompt. It passed 4 of them on 21 December and 3 today, and **none of them was the same pair** (kappa −0.06).
+Its few specificity passes are noise.
+
+What I take from it:
+
+1. Prompting alone does not hold intensity fixed. It turns a one-way problem (always weaker) into a two-way one
+   (weaker or stronger). Usable specificity decoys probably need a generate-and-filter loop: many candidates per
+   text, scored on intensity, keeping the one nearest the original.
+2. Asking a judge "A, B or the same?" is the wrong instrument for intensity: the judge rarely says "same", and the
+   answer depends on the order. A graded comparison is better: a forced choice in both orders, averaged, then a
+   tolerance band set on pairs that should not differ (cause, timing, bodily, context).
+3. A human comparison is the measure I'd trust most. The audit here is still the AI coding assistant, and the
+   4 valid decoys I found are all borderline calls.
+
+### Limitations of follow-up 2
+
+- The audit is the AI coding assistant (Claude) again, not a person. It labelled the 40 pairs blind to the arm and
+  to every check result, but it is the same model family as the generator and both Haiku judges. Three of its four
+  "valid" calls are marked borderline in `data/followup2/audit_labels_spec.csv`.
+- 40 audited pairs and 4 valid ones give wide intervals: 0 to 16% against 8 to 42% for the two arms.
+- The intensity judge saw pairs in batches of 20 drawn from all five properties. Some of its tendency to find
+  differences may come from the batch format, not just the question.
+- Llama-3.2-3B ran at 4-bit on an 8 GB laptop with memory swap. A larger or full-precision model may behave
+  differently.
+- Everything Claude did here went through the same Claude Code account as before, which adds its own standing
+  instructions to every request (see the 17 December correction).
+
 ## Reproduce
 
 ```bash
@@ -308,6 +394,16 @@ Follow-up (needs `mlx-lm` and `scikit-learn` too, and an Apple-silicon Mac for M
 .venv/bin/python src/followup/audit_sample_fresh.py                # prints the audit sample, texts only
 .venv/bin/python src/followup/report_followup.py
 .venv/bin/python src/followup/posthoc_qwen.py
+```
+
+Follow-up 2 (same venv plus `mlx-lm`; uses the cached follow-up 1 data, so no dataset download):
+
+```bash
+.venv/bin/python src/followup2/generate_spec.py      # 60 fixed-intensity specificity decoys, Claude Haiku
+.venv/bin/python src/followup2/audit_sample_spec.py  # blind audit sample (texts only); key kept apart
+.venv/bin/python src/followup2/check_spec.py         # rule v2, isolation re-judge, two-order intensity judge
+.venv/bin/python src/followup2/judge_llama.py        # Llama-3.2-3B-Instruct-4bit forced-choice intensity
+.venv/bin/python src/followup2/report_spec.py
 ```
 
 `data/descriptions.jsonl` and `data/pairs_checked.jsonl` hold every generated text and every

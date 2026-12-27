@@ -1,0 +1,14 @@
+{
+ "note": "post hoc, not in the plan",
+ "weaker_vs_same_all360": {
+  "auc": 0.833,
+  "n_weaker": 107,
+  "n_same": 67
+ },
+ "weaker_vs_stronger_all360": {
+  "auc": 0.922,
+  "n_weaker": 107,
+  "n_stronger": 55
+ },
+ "armO_isolation_pass_both_runs": 0
+}

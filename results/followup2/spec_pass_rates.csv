@@ -1,0 +1,3 @@
+arm,c_length,c_readability,c_isolation,pass_v2,c_intensity,c_intensity_lenient,pass_v3,identical
+fixed-intensity prompt,100.0,98.3,1.7,1.7,5.0,21.7,0.0,0.0
+old prompt,86.7,96.7,5.0,3.3,0.0,5.0,0.0,0.0
