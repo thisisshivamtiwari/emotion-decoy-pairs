@@ -236,6 +236,58 @@ What I take from it:
 - Specificity has only 3 rule v2 passes in 60 decoys, so "all three were invalid" is a small number, if a
   consistent one.
 
+## Follow-up 2, 27 December 2026: specificity at fixed intensity, and a direct intensity check
+
+The two sections above stay as they were. This one adds new files only (`src/followup2/`,
+`data/followup2/`, `results/followup2/`).
+
+### Plan (written before any new decoy was generated or scored)
+
+Both earlier runs found the same problem. Asked to make the feeling words vaguer, the generator also
+made the feeling weaker, and the "which properties differ" judge can't separate the two. Rule v2
+passed 3 specificity decoys out of 60, and all 3 were weaker rather than just vaguer. Two things to try:
+
+1. **A generator prompt that holds intensity fixed.** It's the same 60 true descriptions as follow-up 1
+   (EmpatheticDialogues test split) and the same model (Claude Haiku). Only the specificity decoy is
+   rewritten, with a prompt that asks for vaguer (or more precise) feeling words *at the same strength*,
+   with one example of what not to do ("absolutely furious" to "upset"). Arm O is the 60 specificity
+   decoys from follow-up 1 (old prompt). Arm N is the 60 new ones. The true texts are identical, so this is a paired comparison.
+2. **A direct intensity check.** A separate Claude Haiku call sees each pair and answers which text
+   expresses the feeling more intensely: A, B or "same". Every pair is asked in both orders (true first,
+   then decoy first) to cancel position bias. The check passes only if **both orders say "same"**.
+   **Rule v3** = rule v2 + this intensity check.
+
+So that the isolation judge sees both arms in the same way, both arms are re-judged together today,
+shuffled, with the unchanged follow-up 1 prompt. Arm O's follow-up 1 isolation result is kept, and the
+agreement between the two runs is reported as a test-retest figure.
+
+**Judge from another family.** Llama-3.2-3B-Instruct (Meta, 4-bit, run locally with MLX) answers the
+same intensity question as a forced choice ("1" or "2", no "same" option, both orders). From the
+probability it gives each answer I get a position-averaged probability that the decoy is the weaker
+text. Follow-up 1's Qwen judge failed on a yes/no format with a strong yes-bias. A forced choice
+between two texts can't have that bias.
+
+**Audit.** 40 specificity pairs, 20 drawn at random from each arm with a fixed seed, shuffled, with the arm
+hidden. As before, the audit is done by the AI coding assistant (Claude), not by a person. It labels
+each pair valid only if the feeling words got vaguer or more precise *and* nothing else changed,
+intensity included. Labels are made from the two texts alone, before any check result for these pairs is looked at.
+
+**False alarms.** The intensity check also runs on the 240 cause, timing, bodily and context pairs
+from follow-up 1, which should keep the same intensity.
+
+**What I expect, and what counts as failure:**
+
+| | prediction | fails if |
+|---|---|---|
+| Q1 | the fixed-intensity prompt makes usable specificity decoys | the arm N pass rate under rule v3 is not at least 20 points above arm O (same 60 true texts) |
+| Q2 | rule v3 lets in no more bad specificity decoys | rule v3 precision on the 40 audited pairs is below 80%, or it accepts fewer than 5 of them (too few to tell) |
+| Q3 | the intensity check doesn't reject good decoys of other kinds | it fails more than 15% of the non-specificity pairs that passed rule v2 in follow-up 1 |
+| Q4 | the Haiku intensity judge is stable under order swap | the two orders give the same answer on fewer than 80% of the 360 pairs |
+| Q5 | a 3B judge from another family sees the same intensity drops | its decoy-is-weaker probability separates pairs Haiku calls weaker in both orders from pairs Haiku calls the same in both, with an AUC below 0.75 (120 specificity pairs) |
+
+Intervals are 95% Wilson intervals, and a paired bootstrap over the 60 true texts is used for the Q1 gap. Results
+go below this plan, failures included.
+
 ## Reproduce
 
 ```bash
