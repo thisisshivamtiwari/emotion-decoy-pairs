@@ -54,6 +54,9 @@ S["Q5"] = {"n": int(len(lab5)), "n_weaker": int(y.sum()), "n_same": int((1 - y).
            "llama_first_position_pref": round(float(((spec.llama_o1 + (1 - spec.llama_o2)) / 2).mean()), 3),
            "llama_order_agree_pct": round(100 * float(((spec.llama_o1 > .5) == (spec.llama_o2 > .5)).mean()), 1)}
 S["Q5"]["holds"] = bool(S["Q5"]["auc"] is not None and S["Q5"]["auc"] >= 0.75)
+_first_all = 100 * float(pd.concat([ll.llama_o1 > .5, ll.llama_o2 < .5]).mean())  # all 720 prompts (both orders)
+S["Q5"]["note"] = ("llama_first_position_pref = mean probability on the first text (spec pairs); "
+                   f"over all {2 * len(ll)} prompts it picks the first text {_first_all:.1f}% of the time")
 # secondary, not pre-registered as a pass/fail line: Llama against the audit
 a2 = aud.merge(ll[["arm", "pair_id", "llama_p_decoy_weaker"]], on=["arm", "pair_id"])
 S["secondary"] = {"llama_auc_vs_audit_invalid": round(roc_auc_score(1 - a2.audit_valid, a2.llama_p_decoy_weaker), 3) if 0 < a2.audit_valid.sum() < len(a2) else None,

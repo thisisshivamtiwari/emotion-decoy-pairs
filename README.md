@@ -14,6 +14,11 @@ LLM-made decoys actually pass such a checker. It sits next to his group's work o
 emotion annotations that an analyst then checks: Kuang et al., *An LLM-Assisted Toolkit for
 Inspectable Multimodal Emotion Data Annotation* (arXiv:2603.02569, 2026).
 
+> **Follow-ups at a glance, latest first.** The stage 1 numbers below are kept as they were.
+>
+> - *27 Dec:* a fixed-intensity prompt cut "weaker" specificity decoys from 88% to 32%, but 28% came out stronger instead. An "A, B or same?" intensity judge was unusable; a small Llama model asked in both orders did track intensity (added afterwards). See [Follow-up 2](#follow-up-2-27-december-2026-specificity-at-fixed-intensity-and-a-direct-intensity-check).
+> - *21 Dec:* on 300 fresh pairs, dropping the upper similarity limit and the sentiment gate doubled the usable decoys (35% to 71%) at the same precision, except for specificity. A small open judge from another family (Qwen 1.5B) failed, and my original judge accepted 22 of 28 valid pairs in the fresh audit, not all of them. See [Follow-up](#follow-up-21-december-2026-a-judge-from-another-model-family-and-the-new-similarity-rule-on-fresh-pairs).
+
 ## Setup
 
 - **Situations.** 100 situations from EmpatheticDialogues (Rashkin et al., ACL 2019) training
